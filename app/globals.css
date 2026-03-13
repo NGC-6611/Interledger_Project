@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
+@theme {
+  /* Custom Fintech Palette */
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+  --color-emerald-500: #10b981;
+  --color-emerald-400: #34d399;
+  
+  /* Adding the extra-rounded corners we want */
+  --radius-4xl: 2rem;
+  --radius-5xl: 3rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: 15 23 42; /* Deep Navy */
+  --foreground: 255 255 255;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* This creates that smooth fade from top to bottom */
+  background: linear-gradient(
+    180deg, 
+    rgb(15, 23, 42) 0%, 
+    rgb(30, 41, 59) 100%
+  );
+  color: rgb(var(--foreground));
+  min-height: 100vh;
+  font-family: var(--font-geist-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Glassmorphism Utility */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth Scrollbar for the Fintech look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.2);
+  border-radius: 10px;
 }
